@@ -60,9 +60,7 @@ userPassword - User password for working with API.
             new ColumnExpression(
                 new ExpressionType(ExpressionType::SCHEMA_COLUMN),
                 new ColumnPath('Email')
-            ),
-            'ASC',
-            0
+            )
         )->addFilter(new ColumnFilter(
             ColumnFilter::FILTER_COMPARE_FILTER,
             ColumnFilter::COMPARISON_EQUAL,
