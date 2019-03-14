@@ -34,3 +34,67 @@ userDomain - User subdomain in bpm'online.
 userName - Login user to work with the API.
 
 userPassword - User password for working with API.
+
+**Receives entries from the "Contact" dictionary with the specified Id field and the "Name" and "Email" fields in the response.**
+
+```php
+{
+    $selectQuery = new SelectContract('Contact');
+    $selectQuery
+        ->setIsAllColumns(true)
+        ->setRowCount(20)
+        ->setRowsOffset('50')
+        ->addColumn(
+            'Contact Name',
+            'Headline name title',
+            new ColumnExpression(
+                new ExpressionType(ExpressionType::SCHEMA_COLUMN),
+                new ColumnPath('Name')
+            ),
+            'ASC',
+            0
+        )
+        ->addColumn(
+            'Contact Email',
+            'Headline email title',
+            new ColumnExpression(
+                new ExpressionType(ExpressionType::SCHEMA_COLUMN),
+                new ColumnPath('Email')
+            ),
+            'ASC',
+            0
+        )->addFilter(new ColumnFilter(
+            ColumnFilter::FILTER_COMPARE_FILTER,
+            ColumnFilter::COMPARISON_EQUAL,
+            new ColumnExpression(
+                new ExpressionType(ExpressionType::SCHEMA_COLUMN),
+                new ColumnPath('Id')
+            ),
+            new ColumnExpression(
+                new ExpressionType(ExpressionType::PARAMETER),
+                new Parameter('11D68189-CED6-DF11-9B2A-001D60E938C6')
+            )
+        ));
+
+    $response = $bpmOnline->getResponse($selectQuery);
+
+    var_export($response);
+    echo PHP_EOL . PHP_EOL;
+    var_export('SelectContract::rowsAffected - ' . $response->getRowsAffected());
+    echo PHP_EOL . PHP_EOL;
+}
+```
+If used setIsAllColumns(true) then addColumn operations are ignored.
+
+Execution example:
+```php
+Brownie\BpmOnline\DataService\Response\SelectContract::__set_state(array(
+   'fields' => 
+  array (
+    'rawResponse' => '{"rowConfig":{"Id":{"dataValueType":0},"Contact Name":{"dataValueType":1},"Contact Email":{"dataValueType":1},"Photo":{"dataValueType":16,"isLookup":true,"referenceSchemaName":"SysImage"}},"rows":[{"Contact Name":"Developer Tester Testerovich","Contact Email":"tester@developer.dev","Id":"11D68189-CED6-DF11-9B2A-001D60E938C6","Photo":""}],"notFoundColumns":[],"rowsAffected":1,"nextPrcElReady":false,"success":false}',
+    'jsonResponse' => NULL,
+  ),
+))
+
+'SelectContract::rowsAffected - 1'
+```
