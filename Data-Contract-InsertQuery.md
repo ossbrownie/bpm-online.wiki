@@ -30,7 +30,9 @@ $bpmOnline = new BpmOnline(
 );
 ```
 userDomain - User subdomain in bpm'online.
+
 userName - Login user to work with the API.
+
 userPassword - User password for working with API.
 
 **Creates an entry in the "Contact" dictionary with filled "Name", "Phone", "Job" fields.**
