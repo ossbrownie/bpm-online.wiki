@@ -70,7 +70,7 @@ userPassword - User password for working with API.
     echo PHP_EOL . PHP_EOL;
 }
 ```
-Execution example:
+**Execution example:**
 ```php
 Brownie\BpmOnline\DataService\Response\InsertContract::__set_state(array(
    'fields' => 
