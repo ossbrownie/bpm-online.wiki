@@ -35,6 +35,8 @@ userName - Login user to work with the API.
 
 userPassword - User password for working with API.
 
+**Executes batch request for adding two records.**
+
 ```php
 {
     $insertQuery1 = new InsertContract('Contact');
