@@ -44,7 +44,7 @@ userPassword - User password for working with API.
         'Name',
         new ColumnExpression(
             new ExpressionType(ExpressionType::PARAMETER),
-            new Parameter('Developer Tester Testerovich')
+            new Parameter('Developer Tester Testerovich 1')
         )
     );
     $insertQuery1->addColumn(
@@ -67,14 +67,14 @@ userPassword - User password for working with API.
         'Name',
         new ColumnExpression(
             new ExpressionType(ExpressionType::PARAMETER),
-            new Parameter('Developer Tester Testerovich')
+            new Parameter('Developer Tester Testerovich 2')
         )
     );
     $insertQuery2->addColumn(
         'Phone',
         new ColumnExpression(
             new ExpressionType(ExpressionType::PARAMETER),
-            new Parameter('+123456789000')
+            new Parameter('+123456789123')
         )
     );
     $insertQuery2->addColumn(
