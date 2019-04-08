@@ -54,7 +54,6 @@ $expressionCollection = [
 ];
 
 $selectQuery = new SelectContract('Contact');
-$selectQuery = new SelectContract('Contact');
 $selectQuery
     ->addColumn(
         'Contact Name',
